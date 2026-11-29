@@ -52,9 +52,9 @@ tube([-.83,.28,.09],[-.91,.49,.35],.155,.137,skin,14);tube([-.91,.49,.35],[-.57,
 for(let i=0;i<4;i++){let y=1.11-i*.085;let a=[-.62,y,.68],b=[-.46+(i===3?-.035:0),y-.015,.75],c=[-.39+(i===3?-.04:0),y-.049,.72];tube(a,b,.055,.050,skin,10);ell(b,[.051,.049,.049],skin,10,6);tube(b,c,.05,.042,skin,10);ell(c,[.045,.045,.045],skin,10,6)}
 tube([-.61,1.08,.60],[-.43,1.24,.65],.066,.052,skin,10);ell([-.43,1.24,.65],[.054,.065,.052],skin,10,6);
 // Stainless steel mug: hollow cylinder, rolled lip, reflective facets, black handle.
-const mugX=-.075,mugZ=.65,top=1.515,bot=.54,rad=.295,N=24;
+const mugX=-.075,mugZ=.65,mugTop=1.515,bot=.54,rad=.295,N=24;
 function mugp(y,r,i){let a=TAU*i/N;return [mugX+r*Math.sin(a),y,mugZ+r*Math.cos(a)]}
-for(let i=0;i<N;i++){let a=TAU*(i+.5)/N,v=85+58*Math.pow(Math.abs(Math.sin(a*2.4+.5)),3)+25*Math.cos(a-1),col=[v*.98,v,v*.96];quad(mugp(bot,rad*.89,i),mugp(bot,rad*.89,i+1),mugp(top,rad,i+1),mugp(top,rad,i),col,6,1);quad(mugp(top,rad,i),mugp(top,rad,i+1),mugp(top-.015,rad-.024,i+1),mugp(top-.015,rad-.024,i),[188,186,175],2,1);quad(mugp(top-.015,rad-.024,i),mugp(top-.015,rad-.024,i+1),mugp(top-.29,rad-.04,i+1),mugp(top-.29,rad-.04,i),[68,70,64],4,1);tri([mugX,top-.29,mugZ],mugp(top-.29,rad-.04,i),mugp(top-.29,rad-.04,i+1),[28,30,28]);tri([mugX,bot,mugZ],mugp(bot,rad*.89,i+1),mugp(bot,rad*.89,i),[72,74,69])}
+for(let i=0;i<N;i++){let a=TAU*(i+.5)/N,v=85+58*Math.pow(Math.abs(Math.sin(a*2.4+.5)),3)+25*Math.cos(a-1),col=[v*.98,v,v*.96];quad(mugp(bot,rad*.89,i),mugp(bot,rad*.89,i+1),mugp(mugTop,rad,i+1),mugp(mugTop,rad,i),col,6,1);quad(mugp(mugTop,rad,i),mugp(mugTop,rad,i+1),mugp(mugTop-.015,rad-.024,i+1),mugp(mugTop-.015,rad-.024,i),[188,186,175],2,1);quad(mugp(mugTop-.015,rad-.024,i),mugp(mugTop-.015,rad-.024,i+1),mugp(mugTop-.29,rad-.04,i+1),mugp(mugTop-.29,rad-.04,i),[68,70,64],4,1);tri([mugX,mugTop-.29,mugZ],mugp(mugTop-.29,rad-.04,i),mugp(mugTop-.29,rad-.04,i+1),[28,30,28]);tri([mugX,bot,mugZ],mugp(bot,rad*.89,i+1),mugp(bot,rad*.89,i),[72,74,69])}
 chain([[-.34,1.28,.66],[-.53,1.29,.66],[-.66,1.15,.66],[-.65,.91,.66],[-.53,.76,.66],[-.33,.77,.66]],.049,[28,29,28],9);
 // A delicate silver chain and pendant on the black shirt.
 let necklace=[[-.23,1.0,.175],[-.33,.74,.28],[-.29,.43,.34],[-.15,.17,.36],[0,.08,.37],[.15,.17,.36],[.29,.43,.34],[.33,.74,.28],[.23,1.0,.175]];
